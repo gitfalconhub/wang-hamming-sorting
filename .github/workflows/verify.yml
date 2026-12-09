@@ -1,5 +1,9 @@
 name: Verify Wang sorting results
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -22,3 +26,8 @@ jobs:
           python3 checks/check_all_weights.py
           python3 checks/four_boundary.py
           python3 checks/four_radius_two.py
+          python3 checks/two_bit_recurrence.py
+          python3 checks/four_singletons.py
+          python3 checks/four_six_runs.py
+          python3 checks/fixed_six_runs.py
+          python3 checks/check_fixed_six_words.py
