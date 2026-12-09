@@ -26,4 +26,6 @@ These comparisons prove the assertion for every $n\ge10$. For $5\le n\le9$, the 
 | 8 | 37, 31, 34, 33, 33, 33, 34, 31, 37 |
 | 9 | 46, 36, 40, 39, 39, 39, 39, 40, 36, 46 |
 
-This establishes the radius-two comparison. The sorted ball is trivially full at radii zero and one, since flipping one bit adds at most two circular changes. Proving the cutoff-four comparison for all radii requires further work. [Finite check and formula replay](../checks/four_radius_two.py) · [Wang's Remark 4](https://mathoverflow.net/questions/491521/volume-inequality-in-hamming-ball-with-total-variation-constraint)
+The [Lean theorem in Wang’s original coordinates](../WangSorting/FourRadiusTwo.lean) combines the large-length argument with a [kernel-checked finite certificate](../WangSorting/FourSmall.lean) for lengths five through nine. It proves the fixed-weight sorting comparison for all proper radii at most two. The sorted ball is trivially full at radii zero and one, since flipping one bit adds at most two circular changes. Proving the cutoff-four comparison for all radii requires further work. [Finite check and formula replay](../checks/four_radius_two.py) · [Wang's Remark 4](https://mathoverflow.net/questions/491521/volume-inequality-in-hamming-ball-with-total-variation-constraint)
+
+[Original-definition adapter](../WangSorting/FourCases.lean) · [Upper bound](../WangSorting/FourUpper.lean) · [Sorted-center lower bound](../WangSorting/FourSortedLower.lean)

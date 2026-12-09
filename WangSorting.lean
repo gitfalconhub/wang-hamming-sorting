@@ -1,3 +1,6 @@
 import WangSorting.Theorem
 import WangSorting.UpstreamAudit
 import WangSorting.FourVolume
+import WangSorting.FourCases
+import WangSorting.OddVolume
+import WangSorting.SixRunAlgebra

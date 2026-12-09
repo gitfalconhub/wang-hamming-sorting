@@ -4,7 +4,14 @@ import sys
 from pathlib import Path
 
 names = {"WangSorting.wang_sorted_cutoff_two", "OMA.S_mo_491521.fixedWeightCutoffTwo",
-         "WangSorting.Four.word_insertion"}
+         "WangSorting.Four.word_insertion",
+         "WangSorting.wang_sorted_cutoff_four_radius_two",
+         "WangSorting.wang_sorted_cutoff_four_small_radius",
+         "OMA.S_mo_491521.fixedWeightCutoffFourSmallRadius",
+         "WangSorting.Extensions.two_bit_recurrence",
+         "WangSorting.Flips.odd_midpoint_equal",
+         "WangSorting.Flips.sorted_volume_large_cutoff",
+         "WangSorting.SixRun.positive_coefficient"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for name, value in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",
