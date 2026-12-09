@@ -11,7 +11,18 @@ names = {"WangSorting.wang_sorted_cutoff_two", "OMA.S_mo_491521.fixedWeightCutof
          "WangSorting.Extensions.two_bit_recurrence",
          "WangSorting.Flips.odd_midpoint_equal",
          "WangSorting.Flips.sorted_volume_large_cutoff",
-         "WangSorting.SixRun.positive_coefficient"}
+         "WangSorting.SixRun.positive_coefficient",
+         "WangSorting.Extensions.equal_ending_recurrence",
+         "WangSorting.Extensions.two_bit_equal_ending",
+         "WangSorting.Flips.volume_extremal_bound",
+         "WangSorting.Flips.radius_three_many_changes",
+         "WangSorting.RunDifferences.run_forward_difference",
+         "WangSorting.TraceBridge.even_run_volume",
+         "WangSorting.RunDifferences.slope_residual_power",
+         "WangSorting.LongRun.gap_step_all",
+         "WangSorting.LongRun.exact_cutoff_four",
+         "WangSorting.LongRun.monotone_cutoff_four",
+         "WangSorting.Extensions.one_bit_anchored_shell"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for name, value in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",

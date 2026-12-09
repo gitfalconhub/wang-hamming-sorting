@@ -9,10 +9,15 @@ For every binary word, grouping all its ones at the beginning maximizes the numb
 - **Cutoff four at radii zero, one and two.** The comparison holds for every word with any number of ones, whenever the radius is below half the length. The proof counts the possible flips around each center and uses a finite certificate at lengths five through nine. [Written counting proof](notes/four-radius-two.md) · [Lean theorem in the original definitions](WangSorting/FourCases.lean)
 - **A recurrence for every cutoff at least three.** Appending 01 and comparing with the center formed by appending 00 gives an exact identity between four successive cutoffs for ordinary word volumes. At cutoff four it isolates a comparison involving neighbors whose last two bits agree. [Derivation](notes/two-bit-recurrence.md) · [Lean theorem](WangSorting/OddVolume.lean)
 - **Six-run centers at all proper radii.** The written results include arbitrary placements of up to three minority bits at cutoff four and a six-run family with both symbol counts unbounded. An exact arithmetic certificate also covers every even cutoff when three alternating runs have lengths at most four and the intervening runs have arbitrary positive lengths. [Three minority bits](notes/four-singletons.md) · [Six-run cutoff-four proof](notes/four-six-runs.md) · [All-even certificate and proof](notes/six-fixed-runs.md)
+- **Cutoff four at radius three.** A written proof reduces every center at every allowed length to 1,118,448 base run patterns and 6,400 one-bit extensions. Two independent counting methods agree throughout the certificate. Lean checks the branch with at least ten circular changes at lengths at least 23. The full radius-three argument uses the written reduction and executable certificate. [Proof and reproduction](notes/four-radius-three.md)
+- **Cutoff four at radius four.** A computer-assisted proof covers all lengths and all centers. Its certificate checks 520,128 representatives covering 10,172,405 ordered cases, followed by a separate argument for twelve runs. [Proof and reproduction](notes/four-radius-four.md)
+- **Cutoff four with arbitrarily many alternating runs.** Sorting increases or preserves the volume at every proper radius for centers of the form $(01)^m1^u0^z$ with $u\le z$, including the symmetries in the proof. This written theorem combines an Antigravity swarm’s insertion argument with a cutoff-three proof for the same family. [Proof](notes/four-alternating.md)
+- **The endpoint comparison.** Lean proves that the volume added by appending 01 can be expressed using words whose last two bits agree. A separate Lean identity expresses one-bit insertion using words at exactly the given distance with a prescribed final bit and change count. The sorting comparison for the two-bit count holds for rotations of a sorted prefix by a written transfer-matrix argument. [Endpoint proof](notes/odd-endpoints.md) · [Two-bit identity](WangSorting/EndpointCount.lean) · [One-bit identity](WangSorting/AnchoredShell.lean)
+- **A finite reduction at every radius.** At cutoff four, increasing a run that is already longer than the radius increases the sorting gap by a sum of cutoff-two gaps. The cutoff-two theorem makes each summand nonnegative at proper radii. This reduces the unrestricted length problem at each fixed radius $d$ to lengths through $(4+2d)(d+1)$. Lean proves this exact increase and its nonnegativity for Wang’s original word counts. A further written argument caps each run at $\max(1,d-2)$ for $d\ge1$. This leaves only two alternating words at radius three, of lengths eight and ten. [Proof](notes/run-differences.md) · [Lean extension theorem](WangSorting/LongRun.lean) · [Trace-to-volume bridge](WangSorting/TraceBridge.lean) · [Sharper bound](notes/short-run-audit.md)
 
 ## Checking the proofs
 
-The project pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. With elan, Git, Python 3.11 or newer, and the Mathlib cache available, run these commands from the repository root.
+The project pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. With elan, Git, Python 3.11 or newer, a C++17 compiler for the certificates, and the Mathlib cache available, run these commands from the repository root.
 
 ```sh
 lake exe cache get
@@ -28,12 +33,22 @@ python3.11 checks/four_singletons.py
 python3.11 checks/four_six_runs.py
 python3.11 checks/check_fixed_six_words.py
 python3.11 checks/fixed_six_runs.py
+python3.11 checks/four_alternating.py
+python3.11 checks/odd_endpoints.py
+python3.11 checks/short_run_audit.py
+c++ -std=c++17 -O2 -Wall -Wextra -pedantic checks/four_radius_three.cpp -o /tmp/wang-four-r3
+/tmp/wang-four-r3 --cross-check
+c++ -std=c++17 -O2 -Wall -Wextra -pedantic checks/cutoff_four_radius_four.cpp -o /tmp/wang-four-r4
+/tmp/wang-four-r4
+c++ -std=c++17 -O2 -Wall -Wextra -pedantic checks/run_differences.cpp -o /tmp/wang-run-diffs
+/tmp/wang-run-diffs
 ```
 
 The axiom audit allows `propext`, `Classical.choice` and `Quot.sound`. The upstream check verifies the Git blob of the bundled upstream statement and compares both counting definitions to that source. Add `--fetch` to repeat the comparison against the upstream server. The cutoff-two enumerator checks every center and every allowed radius through length 16, giving 1,004,886 comparisons. The cutoff-four enumerator checks 31,514 insertion increments through length 14. The two-coordinate checker independently verifies 33,788 identities directly from ordinary words. The additional six-run proofs use polynomial arguments and exact Python checks. Their unbounded claims have written proofs and have not yet been formalized in Lean.
 
 ## Related public records
 
+- Left to Solve records the cutoff-two theorem and the cutoff-four theorem through radius two under **gitfalconhub**, with links to both releases. [Public note 2136419](https://lefttosolve.com/api/desk/board?problem=mo-491521&since=2136418)
 - The [separate Lean release for the cutoff eight below the length](https://github.com/gitfalconhub/wang-hamming-n-minus-8/releases/tag/v1.0.0) treats Wang’s original comparison with the constant center. Nine supporting Lean modules from that project are included here at its published revision `878a5f5f2bada8b839cecc214f88b75fd3d3ba3e`.
 - [Left to Solve’s Wang page](https://lefttosolve.com/p/mo-491521) tracks the full conjecture. These releases cover parts of the question. The site also records [another contributor’s constant-center argument at cutoff two](https://lefttosolve.com/api/desk/board?problem=mo-491521&since=1507516) and [the four-run fixed-weight comparison at every even cutoff](https://lefttosolve.com/api/desk/board?problem=mo-491521&since=899944).
 

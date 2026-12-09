@@ -4,3 +4,9 @@ import WangSorting.FourVolume
 import WangSorting.FourCases
 import WangSorting.OddVolume
 import WangSorting.SixRunAlgebra
+import WangSorting.EndpointCount
+import WangSorting.RadiusThreeEdge
+import WangSorting.RunDifferences
+import WangSorting.TraceBridge
+import WangSorting.LongRun
+import WangSorting.AnchoredShell

@@ -22,7 +22,7 @@ theorem dist_extend {n} (x y : Word n) (a b : Fin 2) :
   rw [Fin.sum_univ_castSucc]
   simp
 
-private theorem sum_extend {n} (f : Word (n+1) → Nat) :
+theorem sum_extend {n} (f : Word (n+1) → Nat) :
     ∑ x, f x = ∑ z : Word n, ∑ a : Fin 2, f (extend z a) := by
   rw [← Equiv.sum_comp (Fin.snocEquiv (fun _ : Fin (n+1) => Fin 2)) f, Fintype.sum_prod_type, Finset.sum_comm]
   rfl
