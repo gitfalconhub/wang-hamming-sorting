@@ -24,12 +24,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", nargs="?", type=Path,
                         help="Use a local copy of upstream statements/mo-491521.lean")
+    parser.add_argument("--fetch", action="store_true", help="Additionally allow a live check against the upstream server")
     args = parser.parse_args()
-    if args.source:
-        data = args.source.read_bytes()
-    else:
+    if args.fetch:
         with urlopen(UPSTREAM, timeout=30) as response:
             data = response.read()
+    else:
+        source = args.source or ROOT / "third_party/left-to-solve/mo-491521.source.txt"
+        data = source.read_bytes()
     blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
     if blob != BLOB:
         raise SystemExit(f"Upstream source differs from pinned Git blob: {blob}")

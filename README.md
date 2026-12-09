@@ -23,7 +23,7 @@ python3 checks/four_boundary.py
 python3 checks/four_radius_two.py
 ```
 
-The axiom audit allows `propext`, `Classical.choice` and `Quot.sound`. The upstream check fetches a pinned statement and compares both counting definitions to their source. The cutoff-two enumerator checks every center and every allowed radius through length 16, giving 1,004,886 comparisons. The cutoff-four enumerator checks 31,514 insertion increments through length 14.
+The axiom audit allows `propext`, `Classical.choice` and `Quot.sound`. The upstream check verifies the Git blob of the bundled upstream statement and compares both counting definitions to that source. Add `--fetch` to repeat the comparison against the upstream server. The cutoff-two enumerator checks every center and every allowed radius through length 16, giving 1,004,886 comparisons. The cutoff-four enumerator checks 31,514 insertion increments through length 14.
 
 ## Related public records
 
