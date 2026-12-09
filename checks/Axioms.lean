@@ -49,3 +49,5 @@ import WangSorting
 #print axioms WangSorting.CoreCertificate.sharp_six
 #print axioms WangSorting.SixRunFormal.cyclic_six_run_sorting
 #print axioms OMA.S_mo_491521.sixCircularRunsEvenCutoff
+#print axioms WangSorting.SixRunFormal.cyclic_four_run_sorting
+#print axioms OMA.S_mo_491521.fourCircularRunsEvenCutoff

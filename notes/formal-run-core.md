@@ -14,6 +14,8 @@ cannot decrease the gap. Shortening to that cap reduces the problem to finitely 
 
 The verified evaluator assigns one integer digit to each combination of change count and distance. For a length-$n$ word it uses base $2^{n+1}$, which exceeds the total number of candidates. An integer transfer product therefore packs every count without carries. The kernel proves that digit extraction recovers the desired count. It then checks each finite capped profile using integer arithmetic. [Packed count](../WangSorting/CoreCertificatePacking.lean) · [Certificates through radius five](../WangSorting/CoreCertificateStrictFive.lean) · [Radius-six certificate](../WangSorting/CoreCertificateSix.lean)
 
+The finite witness sizes and the proof of dihedral pruning are detailed in the [certificate notes](kernel-core.md).
+
 ## A sufficient step for all radii
 
 Lean verifies that a comparison for every proper singleton-to-double extension implies the comparison for every longer extension of that run. Reducing the surviving profiles to all unit lengths leaves only alternating lengths $2d+2$ and $2d+4$. This is a conditional reduction. The singleton-to-double inequality in its full generality remains open. [Conditional theorem](../WangSorting/SingletonReduction.lean)

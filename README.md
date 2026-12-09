@@ -2,7 +2,7 @@
 
 For every binary word, grouping all its ones at the beginning maximizes the number of nearby words with at most two changes between consecutive bits, among centers with that same number of ones. This holds at every length and every integer Hamming radius strictly below half the length. Lean proves this case of Hailin Wang’s Remark 4 using the original linear word count. [Wang’s question](https://mathoverflow.net/questions/491521/volume-inequality-in-hamming-ball-with-total-variation-constraint) · [Written proof](notes/cutoff-two.md) · [Lean theorem](WangSorting/Theorem.lean)
 
-At cutoff four, Lean verifies the fixed-weight comparison for every proper radius through six. It also proves the comparison at every even cutoff and every proper radius for all positive six-run profiles. The six-run proof also establishes Wang’s comparison with the constant center in Left to Solve’s original definitions. [Fixed-weight theorems](WangSorting/FormalRadii.lean) · [Six-run results](WangSorting/SixRunFormalOriginal.lean)
+At cutoff four, Lean verifies the fixed-weight comparison for every proper radius through six. It also proves the comparison at every even cutoff and every proper radius for all positive four-run and six-run profiles. Both proofs also establish Wang’s comparison with the constant center in Left to Solve’s original definitions. [Fixed-weight theorems](WangSorting/FormalRadii.lean) · [Four-run result](WangSorting/SixRunFormalFour.lean) · [Six-run result](WangSorting/SixRunFormalOriginal.lean)
 
 ## What is proved
 

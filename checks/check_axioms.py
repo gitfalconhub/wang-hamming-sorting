@@ -50,7 +50,9 @@ names = {"WangSorting.wang_sorted_cutoff_two", "OMA.S_mo_491521.fixedWeightCutof
          "WangSorting.wang_sorted_cutoff_four_radius_at_most_six",
          "WangSorting.CoreCertificate.sharp_six",
          "WangSorting.SixRunFormal.cyclic_six_run_sorting",
-         "OMA.S_mo_491521.sixCircularRunsEvenCutoff"}
+         "OMA.S_mo_491521.sixCircularRunsEvenCutoff",
+         "WangSorting.SixRunFormal.cyclic_four_run_sorting",
+         "OMA.S_mo_491521.fourCircularRunsEvenCutoff"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for name, value in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",
