@@ -31,3 +31,25 @@ jobs:
           python3 checks/four_six_runs.py
           python3 checks/fixed_six_runs.py
           python3 checks/check_fixed_six_words.py
+          python3 checks/four_alternating.py
+          python3 checks/odd_endpoints.py
+          python3 checks/short_run_audit.py
+      - name: Replay finite counting certificates
+        run: |
+          set -euo pipefail
+          for check in four_radius_three cutoff_four_radius_four run_differences deletion_descent capped_radii radius_five_cyclic; do
+            c++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic "checks/$check.cpp" -o "$RUNNER_TEMP/$check"
+          done
+          "$RUNNER_TEMP/four_radius_three" --cross-check
+          "$RUNNER_TEMP/cutoff_four_radius_four"
+          "$RUNNER_TEMP/run_differences"
+          "$RUNNER_TEMP/deletion_descent" 18
+          "$RUNNER_TEMP/capped_radii"
+          "$RUNNER_TEMP/radius_five_cyclic"
+      - name: Compare every radius-five volume from both algorithms
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/capped_radii" --records > "$RUNNER_TEMP/five-linear.txt"
+          "$RUNNER_TEMP/radius_five_cyclic" --records > "$RUNNER_TEMP/five-cyclic.txt"
+          cmp "$RUNNER_TEMP/five-linear.txt" "$RUNNER_TEMP/five-cyclic.txt"
+          sha256sum "$RUNNER_TEMP/five-linear.txt"
