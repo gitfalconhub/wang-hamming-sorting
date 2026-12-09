@@ -10,3 +10,4 @@ import WangSorting.RunDifferences
 import WangSorting.TraceBridge
 import WangSorting.LongRun
 import WangSorting.AnchoredShell
+import WangSorting.CappedExamples

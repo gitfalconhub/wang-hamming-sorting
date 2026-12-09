@@ -22,7 +22,9 @@ names = {"WangSorting.wang_sorted_cutoff_two", "OMA.S_mo_491521.fixedWeightCutof
          "WangSorting.LongRun.gap_step_all",
          "WangSorting.LongRun.exact_cutoff_four",
          "WangSorting.LongRun.monotone_cutoff_four",
-         "WangSorting.Extensions.one_bit_anchored_shell"}
+         "WangSorting.Extensions.one_bit_anchored_shell",
+         "WangSorting.CappedExamples.radius_three_eight",
+         "WangSorting.CappedExamples.radius_three_ten"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for name, value in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",

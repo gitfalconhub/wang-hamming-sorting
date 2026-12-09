@@ -21,3 +21,5 @@ import WangSorting
 #print axioms WangSorting.LongRun.exact_cutoff_four
 #print axioms WangSorting.LongRun.monotone_cutoff_four
 #print axioms WangSorting.Extensions.one_bit_anchored_shell
+#print axioms WangSorting.CappedExamples.radius_three_eight
+#print axioms WangSorting.CappedExamples.radius_three_ten
