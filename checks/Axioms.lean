@@ -51,3 +51,8 @@ import WangSorting
 #print axioms OMA.S_mo_491521.sixCircularRunsEvenCutoff
 #print axioms WangSorting.SixRunFormal.cyclic_four_run_sorting
 #print axioms OMA.S_mo_491521.fourCircularRunsEvenCutoff
+#print axioms WangSorting.Alternating.cutoff_four_alternating_profile
+#print axioms WangSorting.Alternating.alternating_bases
+#print axioms WangSorting.RunReduction.outer_cutoff_four
+#print axioms WangSorting.RunReduction.cutoff_four_of_singleton_growth
+#print axioms WangSorting.RunReduction.cutoff_four_from_middle_profiles

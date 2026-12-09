@@ -52,7 +52,12 @@ names = {"WangSorting.wang_sorted_cutoff_two", "OMA.S_mo_491521.fixedWeightCutof
          "WangSorting.SixRunFormal.cyclic_six_run_sorting",
          "OMA.S_mo_491521.sixCircularRunsEvenCutoff",
          "WangSorting.SixRunFormal.cyclic_four_run_sorting",
-         "OMA.S_mo_491521.fourCircularRunsEvenCutoff"}
+         "OMA.S_mo_491521.fourCircularRunsEvenCutoff",
+         "WangSorting.Alternating.cutoff_four_alternating_profile",
+         "WangSorting.Alternating.alternating_bases",
+         "WangSorting.RunReduction.outer_cutoff_four",
+         "WangSorting.RunReduction.cutoff_four_of_singleton_growth",
+         "WangSorting.RunReduction.cutoff_four_from_middle_profiles"}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for name, value in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",

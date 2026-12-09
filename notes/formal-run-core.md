@@ -18,6 +18,6 @@ The finite witness sizes and the proof of dihedral pruning are detailed in the [
 
 ## A sufficient step for all radii
 
-Lean verifies that a comparison for every proper singleton-to-double extension implies the comparison for every longer extension of that run. Reducing the surviving profiles to all unit lengths leaves only alternating lengths $2d+2$ and $2d+4$. This is a conditional reduction. The singleton-to-double inequality in its full generality remains open. [Conditional theorem](../WangSorting/SingletonReduction.lean)
+Lean verifies that a comparison for every proper singleton-to-double extension implies the comparison for every longer extension of that run. Reducing the surviving profiles to all unit lengths leaves only alternating lengths $2d+2$ and $2d+4$. This is a conditional reduction. The two alternating cases now have a uniform Lean proof. The singleton-to-double inequality in its full generality remains open. [Alternating theorem](alternating-transfer.md) · [Single-hypothesis reduction](../WangSorting/AllRadiiBridge.lean)
 
 The kernel also checks a failure of a different approach. A reflection at length 14 reduces the center’s circular changes from six to four, yet its admissible radius-six count falls from 910 to 907. [Exact reflection witness](../WangSorting/ReflectionWitness.lean)

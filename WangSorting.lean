@@ -16,3 +16,4 @@ import WangSorting.SingletonReduction
 import WangSorting.ReflectionWitness
 import WangSorting.SixRunFormalOriginal
 import WangSorting.SixRunFormalFour
+import WangSorting.AllRadiiBridge
