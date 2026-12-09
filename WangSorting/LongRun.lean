@@ -10,12 +10,12 @@ open Finset Polynomial WangSorting.TraceBridge WangSorting.RunDifferences
 private abbrev T : Enumerator := C (X : Polynomial ℤ)
 private abbrev Q : Enumerator := X
 
-private theorem box_shift_q (k d : Nat) (p : Enumerator) :
+theorem box_shift_q (k d : Nat) (p : Enumerator) :
     box k (d+1) (Q*p) = box k d p := by
   rw [box_apply,box_apply,sum_range_succ']
   simp [Q]
 
-private theorem box_shift_t (k d : Nat) (p : Enumerator) :
+theorem box_shift_t (k d : Nat) (p : Enumerator) :
     box (k+2) d (T^2 * p) = box k d p := by
   rw [box_apply,box_apply]
   apply sum_congr rfl
@@ -64,7 +64,7 @@ private theorem poly_box_word (u v : List Bool) (b : Bool) (L k d : Nat) (hk : k
   rw [← hp]
   exact source (asWord (insertRun u v b L)) h
 
-private theorem matrix_recurrence (b : Bool) (L : Nat) :
+theorem matrix_recurrence (b : Bool) (L : Nat) :
     let M := transfer b T Q
     M^(L+2)-M^(L+1) = Q • (M^(L+1)-M^L) + (Q*T^2) • M^L := by
   dsimp only
@@ -90,7 +90,7 @@ private theorem poly_recurrence (u v : List Bool) (b : Bool) (L : Nat) :
     smul_eq_mul,mul_sub,sub_mul,Matrix.trace_sub]
   ring
 
-private theorem value_step (u v : List Bool) (b : Bool) (L k d : Nat) (hk : k%2=0)
+theorem value_step (u v : List Bool) (b : Bool) (L k d : Nat) (hk : k%2=0)
     (hn : 0 < (insertRun u v b L).length) :
     let V := fun l k d => value (insertRun u v b l) k d
     V (L+2) (k+2) (d+1) - V (L+1) (k+2) (d+1) =
@@ -144,7 +144,7 @@ theorem gap_step_all (u v : List Bool) (b : Bool) (L k d : Nat) (hk : k%2=0) :
   obtain ⟨rfl,rfl,rfl⟩ := h
   cases b <;> simp [gap,insertRun,sortedWord]
 
-private theorem value_at_zero (u v : List Bool) (b : Bool) (L k : Nat) (hk : k%2=0) :
+theorem value_at_zero (u v : List Bool) (b : Bool) (L k : Nat) (hk : k%2=0) :
     value (insertRun u v b (L+2)) k 0 = value (insertRun u v b (L+1)) k 0 := by
   have hh := congrArg (box k 0) (poly_recurrence u v b L)
   have vanish (p : Enumerator) : box k 0 (Q*p) = 0 := by
@@ -153,7 +153,7 @@ private theorem value_at_zero (u v : List Bool) (b : Bool) (L k : Nat) (hk : k%2
   simpa only [poly_box_word u v b (L+2) k 0 hk (by simp [insertRun]),
     poly_box_word u v b (L+1) k 0 hk (by simp [insertRun])] using hh
 
-private theorem gap_at_zero (u v : List Bool) (b : Bool) (L : Nat) :
+theorem gap_at_zero (u v : List Bool) (b : Bool) (L : Nat) :
     gap (insertRun u v b (L+2)) 4 0 = gap (insertRun u v b (L+1)) 4 0 := by
   simp only [gap,sorted_insert,value_at_zero _ _ _ L 4 (by decide)]
 

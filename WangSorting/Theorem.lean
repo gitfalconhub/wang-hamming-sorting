@@ -45,10 +45,13 @@ private theorem volume_congr {n m k d : Nat} (h : n=m) (x : Word n) (y : Word m)
   have : x = y := funext he
   rw [this]
 
-/-- Wang's fixed-weight comparison (Remark 4) at cutoff two in the original word coordinates.
-    The sorted center has precisely as many initial ones as the given center has ones overall. -/
-theorem wang_sorted_cutoff_two {n d : Nat} (hd : 2*d < n) (y : Fin n → Fin 2) :
-    WangEight.Original.volume n 2 d y ≤ WangEight.Original.volume n 2 d (sortedCenter y) := by
+/-- Transport a sorting inequality on the finite Boolean lists to Wang's original
+finite-coordinate words at the same cutoff and radius. -/
+theorem sorted_volume_of_list {n k d : Nat} (y : Word n)
+    (base : ∀ xs : List Bool, xs.length = n →
+      WangEight.Original.volume xs.length k d (asWord xs) ≤
+        WangEight.Original.volume (sortedWord xs).length k d (asWord (sortedWord xs))) :
+    WangEight.Original.volume n k d y ≤ WangEight.Original.volume n k d (sortedCenter y) := by
   let xs := bits y
   have hx : xs.length = n := bits_length y
   have hs : (sortedWord xs).length = n := by
@@ -62,9 +65,17 @@ theorem wang_sorted_cutoff_two {n d : Nat} (hd : 2*d < n) (y : Fin n → Fin 2) 
     rw [sorted_get,bits_count]
     rfl
   calc
-    _ = WangEight.Original.volume xs.length 2 d (asWord xs) := (volume_congr hx _ _ unpack).symm
-    _ ≤ WangEight.Original.volume (sortedWord xs).length 2 d (asWord (sortedWord xs)) :=
-      sorted_volume_two_list xs d (by omega)
+    _ = WangEight.Original.volume xs.length k d (asWord xs) := (volume_congr hx _ _ unpack).symm
+    _ ≤ WangEight.Original.volume (sortedWord xs).length k d (asWord (sortedWord xs)) :=
+      base xs hx
     _ = _ := volume_congr hs _ _ pack
+
+/-- Wang's fixed-weight comparison (Remark 4) at cutoff two in the original word coordinates.
+The sorted center has precisely as many initial ones as the given center has ones overall. -/
+theorem wang_sorted_cutoff_two {n d : Nat} (hd : 2*d < n) (y : Fin n → Fin 2) :
+    WangEight.Original.volume n 2 d y ≤ WangEight.Original.volume n 2 d (sortedCenter y) := by
+  apply sorted_volume_of_list y
+  intro xs hx
+  exact sorted_volume_two_list xs d (hx.symm ▸ hd)
 
 end WangSorting

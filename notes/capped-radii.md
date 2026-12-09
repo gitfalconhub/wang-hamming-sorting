@@ -2,6 +2,8 @@
 
 **Theorem.** For $d\in\{3,4,5\}$, every length $n>2d$, and every binary center of that length, grouping all its ones in a single block weakly increases the number of words within distance $d$ that have at most four ordinary linear bit changes. The proof combines the [short-run theorem](short-run-audit.md) and an exhaustive exact computation. The computation described here is implemented in C++17.
 
+Lean now verifies all three radii using a separate cap depending on the number of runs and an exact integer evaluator. [Lean proof and reproduction notes](formal-run-core.md)
+
 If a center has more than $4+2d$ circular changes, its ordinary volume is zero: each flipped bit reduces the number of circular changes by at most two, and the ordinary and circular cutoff-four conditions agree. Constant centers are already sorted. For every remaining pattern, cap each circular run length at $\max(1,d-2)$. If the capped length is at least $2d+1$, verify the gap there, then extend its runs to the target; the short-run theorem bounds every extension below by its predecessor's gap. If the cap gives length below $2d+1$, start those comparisons at an intermediate length exactly $2d+1$. Complementary candidate pairs split evenly at that length, giving the same volume for every center. This justifies including the equality boundary $n=2d+1$ and omitting smaller lengths from the finite count.
 
 The table counts proper ordered run-length profiles and their representatives under cyclic rotations, reflection and bit exchange, for both possible initial bits taken as equivalent. Distinct even run counts have separate orbits. A gap is the sorted count minus the tested count. The last column omits the automatic midpoint length $2d+1$.

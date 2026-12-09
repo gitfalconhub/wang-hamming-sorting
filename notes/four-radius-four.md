@@ -40,4 +40,4 @@ c++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic checks/cutoff_four_radius_fou
 /tmp/wang-r4
 ```
 
-The all-length result combines the stated mathematical reductions with a finite exact C++ certificate. The full radius-four theorem has not been checked in Lean.
+The all-length result combines the stated mathematical reductions with a finite exact C++ certificate. Lean now checks the full radius-four theorem with a smaller run-dependent reduction. [Lean theorem](../WangSorting/FormalRadii.lean)

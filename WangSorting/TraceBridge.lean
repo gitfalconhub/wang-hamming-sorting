@@ -95,6 +95,23 @@ theorem trace_generating {n} (t q : R) (y : Word (n+1)) :
   rw [hm]
   simp [pathWeight]
 
+/-- Summing all four matrix entries allows both states before the first bit.
+    One agrees with the first candidate bit and one introduces a single jump. -/
+theorem entry_sum_generating {n : Nat} (t q : R) (y : Word (n+1)) :
+    (∑ a : Fin 2, ∑ b : Fin 2, product t q y a b) =
+    (1+t) * ∑ x : Word (n+1), t^(jumps x) * q^(hammingDist x y) := by
+  have row (a : Fin 2) :
+      (∑ b : Fin 2, product t q y a b) = ∑ x : Word (n+1), pathWeight t q y a x := by
+    simpa using (path_product t q y a (fun _ => 1)).symm
+  simp_rw [row]
+  rw [Finset.sum_comm,mul_sum]
+  apply sum_congr rfl
+  intro x _
+  rw [Fin.sum_univ_two]
+  generalize hx : x 0 = bit
+  simp only [pathWeight, hx]
+  fin_cases bit <;> simp [mismatch,pow_add] <;> ring
+
 open Polynomial
 
 /-- The outer indeterminate records Hamming distance, the inner indeterminate cyclic changes. -/
@@ -122,7 +139,7 @@ theorem box_X_pow_mul_zero (k d s : Nat) (h : d < s) (p : Enumerator) :
   have hr' := mem_range.mp hr
   simp [coeff_X_pow_mul', show ¬s≤r by omega]
 
-private theorem box_term (k d changes dist : Nat) :
+theorem box_term (k d changes dist : Nat) :
     box k d ((C (X : Polynomial ℤ) : Enumerator)^changes * X^dist) =
       if changes ≤ k ∧ dist ≤ d then 1 else 0 := by
   rw [box_apply, ← map_pow, C_mul_X_pow_eq_monomial]

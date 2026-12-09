@@ -11,3 +11,7 @@ import WangSorting.TraceBridge
 import WangSorting.LongRun
 import WangSorting.AnchoredShell
 import WangSorting.CappedExamples
+import WangSorting.FormalRadii
+import WangSorting.SingletonReduction
+import WangSorting.ReflectionWitness
+import WangSorting.SixRunFormalOriginal

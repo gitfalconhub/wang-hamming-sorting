@@ -1,5 +1,7 @@
 # Six circular runs with comparable lengths at cutoff four
 
+The current Lean theorem covers arbitrary positive lengths at all even cutoffs. The written argument below establishes earlier sufficient conditions and records related formulas. [Six-run theorem](../WangSorting/SixRunFormalTheorem.lean)
+
 **Theorem.** Let a binary center have six nonempty circular runs. If the longest run has at most twice the length of the shortest, sorting the center weakly increases the number of words with at most four linear bit changes within every integer radius $0\le d<n/2$. All six lengths may grow independently in this range.
 
 A more general sufficient condition is the following. For each cyclic ordering of the six lengths starting at a run of length $a\ge3$, write the lengths as $(a,v,p,q,r,w)$. Require
