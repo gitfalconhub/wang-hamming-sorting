@@ -1,0 +1,24 @@
+name: Verify Wang sorting results
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          build: 'true'
+          use-mathlib-cache: 'true'
+      - name: Check axioms and original word counts
+        run: |
+          set -euo pipefail
+          lake env lean checks/Axioms.lean | tee "$RUNNER_TEMP/wang-axioms.txt"
+          python3 checks/check_axioms.py "$RUNNER_TEMP/wang-axioms.txt"
+          python3 checks/check_upstream.py
+          python3 checks/check_all_weights.py
+          python3 checks/four_boundary.py
+          python3 checks/four_radius_two.py
