@@ -58,6 +58,7 @@ The axiom audit allows `propext`, `Classical.choice` and `Quot.sound`. The upstr
 
 ## Related public records
 
+- A written proof and exact certificates cover cutoff four throughout the first radius strip, where the center has $2d-2$ circular runs. The note identifies the supporting Lean checks. [First-radius-strip research note](notes/first-radius-strip/README.md)
 - Left to Solve records the cutoff-two theorem and the cutoff-four theorem through radius two under **gitfalconhub**, with links to both releases. [Public note 2136419](https://lefttosolve.com/api/desk/board?problem=mo-491521&since=2136418)
 - The [separate Lean release for the cutoff eight below the length](https://github.com/gitfalconhub/wang-hamming-n-minus-8/releases/tag/v1.0.0) treats Wang’s original comparison with the constant center. Nine supporting Lean modules from that project are included here at its published revision `878a5f5f2bada8b839cecc214f88b75fd3d3ba3e`.
 - [Left to Solve’s Wang page](https://lefttosolve.com/p/mo-491521) tracks the full conjecture. These releases cover parts of the question. The site also records [another contributor’s constant-center argument at cutoff two](https://lefttosolve.com/api/desk/board?problem=mo-491521&since=1507516) and [the four-run fixed-weight comparison at every even cutoff](https://lefttosolve.com/api/desk/board?problem=mo-491521&since=899944).
