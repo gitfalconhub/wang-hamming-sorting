@@ -25,3 +25,11 @@ import WangSorting.Ordered.ExtraBlockBudget
 import WangSorting.Ordered.OrderedMiddleBudget
 import WangSorting.Ordered.OrderedZerosBudget
 import WangSorting.Ordered.OrderedEdgeBudget
+import WangSorting.Lower.LowerRadiusLedger
+import WangSorting.Lower.LowerRadiusTransfer
+import WangSorting.Lower.LowerRadiusBudget
+import WangSorting.Lower.LowerRadiusBridge
+import WangSorting.Lower.LowerFiveBudget
+import WangSorting.Lower.FourSlotProofs
+import WangSorting.Lower.ThreeSlotProofs
+import WangSorting.Lower.ShortSlotProofs
