@@ -19,3 +19,9 @@ import WangSorting.SixRunFormalFour
 import WangSorting.AllRadiiBridge
 import WangSorting.SecondBoundary.DuplicationHeight
 import WangSorting.MarkedRuns
+import WangSorting.Ordered.ExtraBlockLedger
+import WangSorting.Ordered.ExtraBlockGain
+import WangSorting.Ordered.ExtraBlockBudget
+import WangSorting.Ordered.OrderedMiddleBudget
+import WangSorting.Ordered.OrderedZerosBudget
+import WangSorting.Ordered.OrderedEdgeBudget
