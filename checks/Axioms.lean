@@ -56,3 +56,12 @@ import WangSorting
 #print axioms WangSorting.RunReduction.outer_cutoff_four
 #print axioms WangSorting.RunReduction.cutoff_four_of_singleton_growth
 #print axioms WangSorting.RunReduction.cutoff_four_from_middle_profiles
+
+#print axioms WangSorting.SecondBoundary.LowRows.ordinary_shell_as_table
+#print axioms WangSorting.SecondBoundary.ShellCorrections.ordinary_volume_partition
+#print axioms WangSorting.SecondBoundary.OrdinaryGap.all_layers_gap
+#print axioms WangSorting.SecondBoundary.OrdinaryGap.boundary_ball_identity
+#print axioms WangSorting.SecondBoundary.TripleCharge.uniform_second_charge
+#print axioms WangSorting.SecondBoundary.Growth.singleton_gain
+#print axioms WangSorting.SecondBoundary.DuplicationHeight.height_after_duplication
+#print axioms WangSorting.SecondBoundary.DuplicationHeight.singleton_gain_from_old_core

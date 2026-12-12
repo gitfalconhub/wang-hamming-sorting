@@ -58,6 +58,16 @@ names = {"WangSorting.wang_sorted_cutoff_two", "OMA.S_mo_491521.fixedWeightCutof
          "WangSorting.RunReduction.outer_cutoff_four",
          "WangSorting.RunReduction.cutoff_four_of_singleton_growth",
          "WangSorting.RunReduction.cutoff_four_from_middle_profiles"}
+names.update({
+    "WangSorting.SecondBoundary.LowRows.ordinary_shell_as_table",
+    "WangSorting.SecondBoundary.ShellCorrections.ordinary_volume_partition",
+    "WangSorting.SecondBoundary.OrdinaryGap.all_layers_gap",
+    "WangSorting.SecondBoundary.OrdinaryGap.boundary_ball_identity",
+    "WangSorting.SecondBoundary.TripleCharge.uniform_second_charge",
+    "WangSorting.SecondBoundary.Growth.singleton_gain",
+    "WangSorting.SecondBoundary.DuplicationHeight.height_after_duplication",
+    "WangSorting.SecondBoundary.DuplicationHeight.singleton_gain_from_old_core",
+})
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for name, value in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",
