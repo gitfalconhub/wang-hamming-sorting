@@ -67,6 +67,12 @@ names.update({
     "WangSorting.SecondBoundary.Growth.singleton_gain",
     "WangSorting.SecondBoundary.DuplicationHeight.height_after_duplication",
     "WangSorting.SecondBoundary.DuplicationHeight.singleton_gain_from_old_core",
+    "WangSorting.MarkedRuns.pad_affine",
+    "WangSorting.MarkedRuns.step_from_height",
+    "WangSorting.MarkedRuns.run_bound",
+    "WangSorting.MarkedRuns.gain_affine",
+    "WangSorting.MarkedRuns.terminal_slope",
+    "WangSorting.MarkedRuns.transfer",
 })
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()

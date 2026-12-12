@@ -65,3 +65,10 @@ import WangSorting
 #print axioms WangSorting.SecondBoundary.Growth.singleton_gain
 #print axioms WangSorting.SecondBoundary.DuplicationHeight.height_after_duplication
 #print axioms WangSorting.SecondBoundary.DuplicationHeight.singleton_gain_from_old_core
+
+#print axioms WangSorting.MarkedRuns.pad_affine
+#print axioms WangSorting.MarkedRuns.step_from_height
+#print axioms WangSorting.MarkedRuns.run_bound
+#print axioms WangSorting.MarkedRuns.gain_affine
+#print axioms WangSorting.MarkedRuns.terminal_slope
+#print axioms WangSorting.MarkedRuns.transfer
