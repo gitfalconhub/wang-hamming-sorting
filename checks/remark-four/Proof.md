@@ -1,6 +1,6 @@
 # Grouping the ones of a binary word under a change cutoff
 
-**Local manuscript with a Lean proof.** 13 December 2026, gitfalconhub research project. This proves [Hailin Wang’s Remark 4](https://mathoverflow.net/questions/491521/volume-inequality-in-hamming-ball-with-total-variation-constraint). The even-cutoff argument is self-contained. The odd-cutoff argument uses [Kyle Marieb’s constant-center theorem](https://github.com/lefttosolve2/open-math-agents/pull/260296). The exact final result is [Wang.FixedWeight.remark_four](source/FullRemarkFour.lean). [An expanded statement](source/StatementAudit.lean) uses the two finite sets directly. No priority claim is made.
+**Proof with Lean verification.** 13 December 2026, gitfalconhub research project. This proves [Hailin Wang’s Remark 4](https://mathoverflow.net/questions/491521/volume-inequality-in-hamming-ball-with-total-variation-constraint). The even-cutoff argument is self-contained. The odd-cutoff argument uses [Kyle Marieb’s constant-center theorem](https://github.com/lefttosolve2/open-math-agents/pull/260296). The exact final result is [Wang.FixedWeight.remark_four](source/FullRemarkFour.lean). [An expanded statement](source/StatementAudit.lean) uses the two finite sets directly. No priority claim is made.
 
 For a binary word $x$ of length $n$ put $J(x)=\#\{1\le i<n:x_i\ne x_{i+1}\}$. Write
 $$
@@ -209,7 +209,8 @@ $$
 $$
 These hold entrywise using $[l+k]=[l]+Y_l[k]=[k]+Y_k[l]$.
 The third row covers the reversed orientation. A length-zero neighbor
-keeps its flag status. In particular $K_0=(1+t)O$ in these identities.
+enters (5) with its specified flag. In particular $K_0=(1+t)O$. In the
+$t$ branch of the second row, $K_0$ becomes $M_0$ when $l=0$.
 
 For every $u$ branch, $d$ and $r$ decrease by two while $m,c,e,\delta$
 stay fixed. Any flag among the three slots is a boundary flag of
@@ -316,11 +317,11 @@ $$
  \mathcal F(t)\equiv (1-t^2)^2 L(t)\pmod {t^q},\qquad L(t)=[v^{q-1}] C'.
 $$
 Here is the finite form used for verification. Put $b=q-1$ and
-$a_b=(z-1)^2(1+t+\cdots+t^b)^2$. For a polynomial $D=\sum D_i v^i$ define
+$\alpha_b=(z-1)^2(1+t+\cdots+t^b)^2$. For a polynomial $D=\sum D_i v^i$ define
 $$
  {\cal T}_{k,a}(D)=\sum_{i\ge k}D_i\, a^{i-k}.
 $$
-The sum is finite and computes the coefficient at $v^k$ after multiplication by $1/(1-a/v)$ at infinity. Since $(1-t)^2a_b\equiv(z-1)^2\bmod t^{b+1}$, one may take $P_j=[t^j]{\cal T}_{b+2,a_b}(T_y)$ for $0\le j\le b$. This is the definition behind the [finite extraction](source/TraceRebuild.lean) in Lean.
+The sum is finite and computes the coefficient at $v^k$ after multiplication by $1/(1-a/v)$ at infinity. Since $(1-t)^2\alpha_b\equiv(z-1)^2\bmod t^{b+1}$, one may take $P_j=[t^j]{\cal T}_{b+2,\alpha_b}(T_y)$ for $0\le j\le b$. This is the definition behind the [finite extraction](source/TraceRebuild.lean) in Lean.
 
 The polynomial $L$ is reciprocal of formal degree $2b$, being a combination of $t^i(1+t)^{2(b-i)}$ for $0\le i\le b$. For each $j\le b$ let $a_j=1+\lfloor(b-j)/2\rfloor$, $b_j=1+\lceil(b-j)/2\rceil$. Then
 $$
@@ -350,7 +351,7 @@ If the two blocks of $y_*$ are nonempty, cut every candidate at their common sea
 
 ## Credits and verification status
 
-The underlying problem is Hailin Wang's. The definitions agree with the [Left to Solve statement](https://lefttosolve.com/p/mo-491521) credited to @sarrazola, as recorded in [the project's adapter at the reviewed public revision](https://github.com/gitfalconhub/wang-hamming-sorting/blob/9231e7cf6d18290ed20f9b0e661ff262e2192b10/WangEight/Original.lean). Marieb's result is used only in Part III. The manuscript was developed with research assistance from OpenAI Codex, including independent agent calculations and internal reviews. The wider project also received earlier help from Gemini. The manuscript is separate from any public submission.
+The underlying problem is Hailin Wang's. The definitions agree with the [Left to Solve statement](https://lefttosolve.com/p/mo-491521) credited to @sarrazola, as recorded in [the project's adapter at the reviewed public revision](https://github.com/gitfalconhub/wang-hamming-sorting/blob/9231e7cf6d18290ed20f9b0e661ff262e2192b10/WangEight/Original.lean). Marieb's result is used only in Part III. The manuscript was developed with research assistance from OpenAI Codex, including independent agent calculations and internal reviews. The wider project also received earlier help from Gemini.
 
 ### Correspondence with the Lean proof
 
@@ -369,7 +370,7 @@ is the same extraction as in Part I. Indeed, a term with $u$ degree $j$ now has 
 The implementation uses a prefix of flagged slots and an ordinary suffix. The measure for recursion is three times the flag count plus twice the number of ordinary slots. Promoting an adjacent pair to a single flag reduces that measure by one. In the terminal fold, the recursion inside the sum proceeds through the ordinary suffix. After the fold all flags have been removed. This permits induction on one natural number while tracking the order separately.
 
 * [RankOne](source/RankOne.lean) treats the odd cycle at rank one. At $s=z-1$ the two row sums of each matrix at $t=0$ are both $Y_a$. The second diagonal in this common triangular basis is $-1$. Thus the trace is $z^n-1$, and at $s=0$ the odd product has trace zero. This gives $[n]$ even when some slots have length zero.
-* [Cyclic](source/Cyclic.lean) and [CyclicTerms](source/CyclicTerms.lean) give the exact local identities after the change of variables, including both orientations. [TerminalFold](source/TerminalFold.lean) implements the terminal subset expansion recursively. [CyclicSign](source/CyclicSign.lean) proves weighted positivity for every valid pair of lists with no extra sign or combinatorial assumptions.
+* [Cyclic](source/Cyclic.lean) and [CyclicTerms](source/CyclicTerms.lean) prove both orientations of (4) and the first two rows of (5). Starting immediately after the flags makes those two rows sufficient. [TerminalFold](source/TerminalFold.lean) implements the terminal subset expansion recursively. [CyclicSign](source/CyclicSign.lean) proves weighted positivity for every valid pair of lists with no extra sign or combinatorial assumptions.
 * [EncodedSeries](source/EncodedSeries.lean) identifies the series coefficients with the finite polynomial extraction. [OriginalCertificate](source/OriginalCertificate.lean) derives the exact signed difference of the original counts. [LaurentSign](source/LaurentSign.lean) gives the sign through the midpoint.
 * [FullRemarkFour](source/FullRemarkFour.lean) proves the sign for encoded words and combines it with the separate treatment of cutoff zero and [OddRemarkFour](source/OddRemarkFour.lean).
 

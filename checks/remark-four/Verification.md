@@ -34,9 +34,13 @@ The [complete output index](Axioms.txt) contains 204 reports covering 201 distin
 | Project inputs | Isolated source directory with 62 Lean files, no existing project object files in the build directory or import path |
 | Compiler | One worker, warnings treated as errors |
 | Dependencies reused | Pinned Mathlib, its packages and the Lean toolchain |
-| SHA-256 of source.sha256 | `e85ec4e53927211f3afa00e0a2f719e74aadf97ff23b05c5aaee741c33e0c419` |
+| SHA-256 of source.sha256 | `8d02538381cc145a620659a7d88a0f0496cda15dceeca85d7bc5cfa74051a8eb` |
 | SHA-256 of Axioms.txt | `edea8841b14ac4f6fbd6364e14a5eb8774c17eb3a803454ee1a4e4464cff2e5d` |
 
-The compiler was run directly through the single-worker guard, in the same order used by [replay.py](replay.py). The first invocation of the isolated kernel checker could not locate the Lean executable. Setting PATH to include the pinned toolchain resolved this. The three isolated kernel checks then exited successfully without source changes. The replay driver includes the PATH setting. Its source and axiom validation functions were tested against this build. Its optional all-dependencies kernel replay was not run.
+## Replay of the release sources
 
-These checks were performed locally. Public availability does not imply external peer review, official acceptance, or a platform award.
+The [standalone driver](replay.py) ran with a fresh output directory and the adaptation notice in place. The pinned Mathlib revision above was checked with `git rev-parse HEAD`. All 62 invocations of the compiler and all three requested invocations of `leanchecker` exited with status 0. The driver checks each process exit status before continuing. The final process status was 0. See the [combined output](logs/replay.txt), including the completion marker. Only trailing whitespace was trimmed.
+
+The 204 printed reports match the [axiom index](Axioms.txt) in order. Two reports explicitly require no axioms. The remaining reports use subsets of the three listed above. The two `ring_nf` suggestions in `FoldScale` are tactic diagnostics. That module compiled successfully. The optional `--all-kernels` pass over the other dependencies was not used for this replay.
+
+This standalone run checks the full fixed-weight theorem. The repository’s general GitHub Actions workflow checks earlier results separately. Public availability does not imply external peer review, official acceptance, or a platform award.

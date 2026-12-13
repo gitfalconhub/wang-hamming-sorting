@@ -2,6 +2,8 @@ import OMAStatements.S_mo_491521
 
 -- Hailin Wang's Hamming-ball inequality with at most k changes.
 -- Credit: @mariebks
+-- Modified by gitfalconhub from d1fde06. OMA.solution now states the benchmark
+-- type explicitly and has a #print axioms check. The proof is unchanged.
 -- The gap has nonnegative alternating differences of order l on n+l >= 2d+1.
 -- At equality a symmetric distance band gives a shorter-radius comparison.
 -- The remaining binomial inequality follows from discrete concavity.
