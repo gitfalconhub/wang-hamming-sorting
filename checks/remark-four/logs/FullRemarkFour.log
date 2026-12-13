@@ -1,0 +1,5 @@
+'Wang.FixedWeight.encoded_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.joint_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.even_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.zero_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.remark_four' depends on axioms: [propext, Classical.choice, Quot.sound]

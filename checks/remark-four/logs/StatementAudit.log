@@ -1,0 +1,5 @@
+'Wang.FixedWeight.even_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.OddJoinInvolution.remark_four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.remark_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.StatementAudit.fixed_weight_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.StatementAudit.sorted_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

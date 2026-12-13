@@ -1,0 +1,285 @@
+TraceSpecialization
+'Wang.TraceSpecialization.encode_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceSpecialization.primed_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceSpecialization.path_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceSpecialization.trace_gap_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceSpecialization.primed_gap' depends on axioms: [propext, Quot.sound]
+'Wang.TraceSpecialization.cancel_at_infinity' depends on axioms: [propext, Quot.sound]
+'Wang.TraceSpecialization.gap_at_zero' depends on axioms: [propext, Quot.sound]
+'Wang.TraceSpecialization.cancel_at_zero' depends on axioms: [propext, Quot.sound]
+
+MatrixStep
+'Wang.MatrixStep.square_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MatrixStep.swap_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MatrixStep.sandwich_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MatrixStep.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MatrixStep.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MatrixStep.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordEncoding
+'Wang.WordEncoding.word_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.word_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.word_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.altA_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.altB_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.altA_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.altB_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.alt_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.alt_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.same_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.encode_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordEncoding.path_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WordTrace
+'Wang.WordTrace.states_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordTrace.states_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordTrace.trace_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordTrace.perm_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.WordTrace.perm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GroupedTrace
+'Wang.GroupedTrace.power_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.GroupedTrace.grouped_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.GroupedTrace.map_intercept' depends on axioms: [propext]
+'Wang.GroupedTrace.map_slope' depends on axioms: [propext]
+
+UniversalGap
+'Wang.UniversalGap.exists_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.UniversalGap.evaluate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.UniversalGap.encoded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.UniversalGap.sorted_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.UniversalGap.sorted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GroupedVanish
+'Wang.GroupedVanish.padded_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.GroupedVanish.grouped_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.GroupedVanish.grouped_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.GroupedVanish.grouped_padding_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ReciprocalRebuild
+'Wang.ReciprocalRebuild.kernelTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.ReciprocalRebuild.rebuildTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.ReciprocalRebuild.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ShiftBasis
+'Wang.ShiftBasis.extended_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.ShiftBasis.piece_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.ShiftBasis.piece_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+QuotientMirror
+'Wang.QuotientMirror.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.QuotientMirror.all_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.QuotientMirror.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.QuotientMirror.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.QuotientMirror.reconstruct_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceTail
+'Wang.TraceTail.strip_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceTail.tail_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceTail.cancel_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceTail.low_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TraceRebuild
+'Wang.TraceRebuild.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceRebuild.factor_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceRebuild.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceRebuild.low_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceRebuild.ext_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceRebuild.from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TraceRebuild.for_every_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JointWeights
+'WangSorting.JointWeights.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointWeights.initial_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointWeights.initial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointWeights.alt_succ' does not depend on any axioms
+'WangSorting.JointWeights.alt_jump' depends on axioms: [propext]
+'WangSorting.JointWeights.alt_good' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointWeights.stride_good' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointWeights.good_two' does not depend on any axioms
+'WangSorting.JointWeights.fold_good' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointWeights.stride_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JointTrace
+'Wang.JointTrace.ext_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.JointTrace.polynomial_rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.JointTrace.evaluated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.JointTrace.weighted_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.JointTrace.joint_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PathFormula
+'Wang.PathFormula.natural_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathFormula.specialize_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathFormula.normal_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathFormula.primed_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathFormula.paths_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathFormula.path_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PathSums
+'Wang.PathSums.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathSums.closed_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathSums.trace_upto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.PathSums.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OriginalCertificate
+'Wang.OriginalCertificate.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.OriginalCertificate.trace_convention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.OriginalCertificate.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.OriginalCertificate.flip_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.OriginalCertificate.original_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.OriginalCertificate.original_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LaurentSign
+'Wang.LaurentSign.joint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.LaurentSign.original_all_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.LaurentSign.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.LaurentSign.cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.LaurentSign.rows_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.LaurentSign.band_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.LaurentSign.original_of_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EncodeTail
+'Wang.EncodeTail.encode_length' depends on axioms: [propext, Quot.sound]
+'Wang.EncodeTail.encode_sum' depends on axioms: [propext]
+'Wang.EncodeTail.encode_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodeTail.pair_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodeTail.encoded_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodeTail.encode_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodeTail.strip_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodeTail.tail_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodeTail.encode_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FoldScale
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Wang.FoldScale.coeff_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FoldScale.tail_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FoldScale.lift_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FoldScale.scale_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FoldScale.all_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MapTail
+'Wang.MapTail.strip_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MapTail.map_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MapTail.entries_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MapTail.map_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.MapTail.map_primed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RankOne
+'Wang.RankOne.row_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.RankOne.special_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.RankOne.zero_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.RankOne.eval_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.RankOne.trace_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.RankOne.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TopSlot
+'Wang.TopSlot.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SeriesWeights
+'Wang.SeriesWeights.arg_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.SeriesWeights.const_arg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.SeriesWeights.take_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.SeriesWeights.take_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.SeriesWeights.take_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.SeriesWeights.take_X_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.SeriesWeights.take_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.SeriesWeights.take_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cyclic
+'Wang.Cyclic.lowPlain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.Cyclic.base_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.Cyclic.base_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.Cyclic.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.Cyclic.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.Cyclic.one_slot_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.Cyclic.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.Cyclic.lowFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TerminalFold
+'Wang.TerminalFold.inv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TerminalFold.stretch_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TerminalFold.flags_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TerminalFold.red_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TerminalFold.red_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TerminalFold.red_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TerminalFold.take_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.TerminalFold.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EncodedSeries
+'Wang.EncodedSeries.Through.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodedSeries.promote_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodedSeries.arg_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodedSeries.square_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodedSeries.finite_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.EncodedSeries.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+JointRanks
+'WangSorting.JointRanks.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointRanks.zero_dimension' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.positive_dimension' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointRanks.merge' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.lower_dimension' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.plain' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.mixed' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.terminal_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointRanks.terminal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointRanks.terminal_child' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.local_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointRanks.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.JointRanks.initial' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.initial_index' depends on axioms: [propext, Quot.sound]
+'WangSorting.JointRanks.joint_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CyclicTerms
+'Wang.CyclicTerms.high_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicTerms.low_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicTerms.flag_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicTerms.rank_one_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicTerms.drop_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicTerms.top_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicTerms.one_slot_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CyclicSign
+'Wang.CyclicSign.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.cyclic_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.terminal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.high_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.low_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.mixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+WangConstantComparison
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OddJoinInvolution
+'WangSorting.OddJoinInvolution.card_join_eq_toggled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.OddJoinInvolution.original_volume_eq_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.OddJoinInvolution.sorted_comparison_of_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OddRemarkFour
+'WangSorting.OddJoinInvolution.remark_four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FullRemarkFour
+'Wang.FixedWeight.encoded_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.joint_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.even_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.zero_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.remark_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+StatementAudit
+'Wang.FixedWeight.even_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WangSorting.OddJoinInvolution.remark_four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.FixedWeight.remark_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.StatementAudit.fixed_weight_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.StatementAudit.sorted_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

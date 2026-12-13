@@ -1,0 +1,6 @@
+'Wang.CyclicSign.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.cyclic_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.terminal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.high_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.low_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wang.CyclicSign.mixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
